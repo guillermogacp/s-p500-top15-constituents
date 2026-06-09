@@ -147,7 +147,7 @@ export default function App() {
 
   const fetchQuote = async (ticker) => {
     const yt = toYahoo(ticker);
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${yt}?interval=1d&range=1d`;
+    const url = `/api/yahoo/v8/finance/chart/${yt}?interval=1d&range=1d`;
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${ticker}: ${res.status}`);
     const json = await res.json();
@@ -164,7 +164,7 @@ export default function App() {
     setError(null);
     try {
       // Fetch SPX index
-      const spxRes = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&range=1d");
+      const spxRes = await fetch("/api/yahoo/v8/finance/chart/%5EGSPC?interval=1d&range=1d");
       if (spxRes.ok) {
         const spxJson = await spxRes.json();
         const meta = spxJson?.chart?.result?.[0]?.meta;
